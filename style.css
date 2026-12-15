@@ -1,0 +1,82 @@
+:root{
+  --blue:#2f6fed;
+  --blue-soft:#e8f1ff;
+  --ink:#17243c;
+  --muted:#6b7a92;
+  --line:#dbe6f7;
+  --card:#ffffff;
+  --today:#f0603c;
+  --week:#e8a020;
+  --later:#3a9e6c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:radial-gradient(1200px 500px at 80% -10%,#dcecfd 0%,rgba(220,236,253,0) 60%),linear-gradient(180deg,#eef6ff 0%,#f7fbff 45%,#ffffff 100%);
+  min-height:100vh;
+}
+.hero{padding:40px 24px 20px;text-align:center}
+.hero h1{margin:0;font-size:34px;letter-spacing:1px}
+.hero h1::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--blue);margin:12px auto 0;opacity:.85}
+.slogan{margin:14px 0 0;color:var(--muted);font-size:15px}
+.layout{max-width:1180px;margin:0 auto;padding:12px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 28px rgba(47,111,237,.08)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.panel-head h2{margin:0;font-size:17px}
+.head-actions{display:flex;gap:8px}
+.counter{font-size:13px;color:var(--muted);background:var(--blue-soft);padding:4px 10px;border-radius:999px}
+textarea{
+  width:100%;min-height:230px;resize:vertical;padding:14px;
+  border:1px solid var(--line);border-radius:12px;background:#fbfdff;
+  font-size:14px;line-height:1.7;color:var(--ink);outline:none;
+}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,237,.12)}
+.btn{border:none;border-radius:12px;padding:11px 18px;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.28)}
+.btn.primary:hover{background:#245fd6}
+.btn.ghost{background:var(--blue-soft);color:var(--blue);padding:8px 14px;font-size:13px}
+.btn.ghost:hover{background:#d8e8ff}
+.btn.block{display:block;width:100%;margin-top:16px}
+#btnParse{width:100%;margin-top:14px}
+.hint{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.board{min-height:220px;max-height:56vh;overflow-y:auto;padding-right:4px}
+.board::-webkit-scrollbar{width:6px}
+.board::-webkit-scrollbar-thumb{background:#d3e2f7;border-radius:3px}
+.group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px}
+.group-title:first-child{margin-top:0}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.today{background:var(--today)}
+.dot.week{background:var(--week)}
+.dot.later{background:var(--later)}
+.card{
+  position:relative;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:12px;padding:12px 14px 12px 16px;margin-bottom:10px;
+  box-shadow:0 4px 12px rgba(23,36,60,.05);transition:.2s;
+}
+.card:hover{box-shadow:0 8px 20px rgba(23,36,60,.1);transform:translateY(-1px)}
+.card.today{border-left-color:var(--today)}
+.card.week{border-left-color:var(--week)}
+.card.later{border-left-color:var(--later)}
+.card.done{opacity:.55}
+.card.done .title{text-decoration:line-through}
+.card-head{display:flex;align-items:flex-start;gap:10px}
+.card-head input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:var(--blue);cursor:pointer;flex:none}
+.title{font-size:14.5px;font-weight:600;line-height:1.5;flex:1}
+.del{border:none;background:transparent;color:#b9c6d8;cursor:pointer;font-size:16px;padding:0 2px;line-height:1}
+.del:hover{color:#e25c4a}
+.meta{margin:8px 0 0 26px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:#f2f7ff;color:#4b6a99;border:1px solid #e3edfb}
+.tag.time{background:#fff4e5;color:#9a6212;border-color:#ffe3bd}
+.tag.place{background:#eafaf1;color:#217a51;border-color:#cdeddd}
+.tag.mat{background:#fdf0f6;color:#9c3f68;border-color:#f8d9e6}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:50px 0}
+.foot{text-align:center;color:#9aa9bd;font-size:12px;padding:0 24px 36px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;padding:10px 14px 30px;gap:16px}
+  .hero{padding:28px 16px 12px}
+  .hero h1{font-size:26px}
+  textarea{min-height:160px}
+  .board{max-height:none}
+}
