@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通知速读 · 把刷屏通知变成待办清单</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>通知速读</h1>
+  <p class="slogan">把刷屏通知，30 秒变成待办清单</p>
+</header>
+<main class="layout">
+  <section class="panel input-panel">
+    <div class="panel-head">
+      <h2>粘贴通知原文</h2>
+      <div class="head-actions">
+        <button id="btnSample" class="btn ghost">＋ 填充示例</button>
+        <button id="btnClear" class="btn ghost">清空</button>
+      </div>
+    </div>
+    <textarea id="rawText" placeholder="把班级群、课程群里的通知整段粘进来。支持一次粘贴多条，会自动拆成多张待办。"></textarea>
+    <button id="btnParse" class="btn primary">开始解析</button>
+    <p class="hint">自动识别：事项 / 时间 / 地点 / 需提交材料</p>
+  </section>
+  <section class="panel list-panel">
+    <div class="panel-head">
+      <h2>我的待办</h2>
+      <span id="counter" class="counter">0 项</span>
+    </div>
+    <div id="board" class="board">
+      <p class="empty">还没有待办，先在左边粘一段通知试试。</p>
+    </div>
+    <button id="btnCopy" class="btn primary block">复制全部待办</button>
+  </section>
+</main>
+<footer class="foot">纯前端实现 · 数据只存在本机浏览器 · 基于华为云码道生成</footer>
+<script src="app.js"></script>
+</body>
+</html>
